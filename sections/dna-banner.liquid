@@ -1,0 +1,128 @@
+<section class="dbanner" id="dbanner-{{ section.id }}"
+  style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px; --pt-m: {{ section.settings.padding_top_mobile }}px; --pb-m: {{ section.settings.padding_bottom_mobile }}px;"
+  {{ section.shopify_attributes }}>
+  <div class="dbanner__inner{% if section.settings.image == blank %} dbanner__inner--no-image{% endif %}">
+    <div class="dbanner__text">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="dbanner__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <p class="dbanner__body">{{ section.settings.body | escape | newline_to_br }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="dbanner__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.image != blank -%}
+      <div class="dbanner__media">
+        {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'dbanner__img', loading: 'lazy', widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '(min-width: 768px) 60vw, 100vw', alt: section.settings.image.alt | default: section.settings.heading }}
+      </div>
+    {%- elsif request.design_mode -%}
+      <p class="dbanner__empty">Upload the image in this section's settings.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.dbanner {
+  width: 100%;
+  padding-block: var(--pt) var(--pb);
+  background: #fff;
+  font-family: "Sofia Sans", Arial, sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.dbanner *, .dbanner *::before, .dbanner *::after { box-sizing: border-box; }
+
+.dbanner .dbanner__inner {
+  max-width: 2550px;
+  margin-inline: auto;
+  padding-left: clamp(16px, 7.4vw, 189px);
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  align-items: center;
+  column-gap: clamp(16px, 2vw, 50px);
+}
+.dbanner .dbanner__inner--no-image { grid-template-columns: minmax(0, 1fr); padding-right: clamp(16px, 7.4vw, 189px); }
+
+.dbanner .dbanner__text { min-width: 0; padding-block: clamp(16px, 3vw, 76px); }
+
+.dbanner .dbanner__heading {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(28px, 3.76vw, 96px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2f2a20;
+}
+.dbanner .dbanner__body {
+  margin: clamp(14px, 1.6vw, 40px) 0 0;
+  max-width: 24em;
+  font-weight: 400;
+  font-size: clamp(15px, 1.53vw, 39px);
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: #6a5d4c;
+  text-wrap: pretty;
+}
+.dbanner .dbanner__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(20px, 2.6vw, 66px);
+  min-width: clamp(140px, 12.6vw, 322px);
+  min-height: clamp(40px, 2.6vw, 66px);
+  padding: 0 clamp(16px, 1.2vw, 30px);
+  border-radius: clamp(4px, .3vw, 8px);
+  background: linear-gradient(90deg, #8B6B44 0%, #5E4528 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(12px, .76vw, 19px);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: filter .2s ease, transform .2s ease;
+}
+.dbanner .dbanner__btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.dbanner .dbanner__btn:focus-visible { outline: 2px solid #5E4528; outline-offset: 3px; }
+
+.dbanner .dbanner__media { min-width: 0; }
+.dbanner .dbanner__img { display: block; width: 100%; height: auto; }
+.dbanner .dbanner__empty { margin: 0; padding: 40px 16px; text-align: center; color: #6a5d4c; }
+
+/* Responsive: stack below 768px, image first */
+@media (max-width: 767px) {
+  .dbanner { padding-block: var(--pt-m) var(--pb-m); }
+  .dbanner .dbanner__inner { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; row-gap: 20px; }
+  .dbanner .dbanner__media { order: -1; }
+  .dbanner .dbanner__text { padding-block: 0 8px; }
+  .dbanner .dbanner__heading { font-size: 30px; }
+  .dbanner .dbanner__body { font-size: 17px; max-width: none; }
+  .dbanner .dbanner__btn { width: 100%; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbanner .dbanner__btn { transition: none; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "DNA banner",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Enter = line break", "default": "What’s your pattern\nunder pressure?" },
+    { "type": "textarea", "id": "body", "label": "Text", "default": "When the stakes rise, do you make the call or weigh every risk? Dr.Rewire’s 4 Brains report explores your archetype, with guidance for sleep, nutrition, and supplements.\n\nAt-home check swab. Personalized report." },
+    { "type": "text", "id": "button_label", "label": "Button text", "default": "Learn more" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Empty = the button is hidden" },
+    { "type": "image_picker", "id": "image", "label": "Image (include your own gradient fade)" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 150, "step": 5, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 150, "step": 5, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "DNA banner" }]
+}
+{% endschema %}

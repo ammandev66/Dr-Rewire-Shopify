@@ -1,0 +1,188 @@
+{%- comment -%}
+  Collection card
+  Params:
+    card_product (required): a product object
+    button_label (optional): defaults to "Shop now"
+{%- endcomment -%}
+{%- liquid
+  assign p = card_product
+  assign btn = button_label | default: 'Shop now'
+  assign label = p.metafields.custom.card_label.value | default: p.type
+  assign sub = p.metafields.custom.card_subtitle.value
+  assign feats_raw = p.metafields.custom.card_features.value
+  assign feats = feats_raw | newline_to_br | split: '<br />'
+-%}
+
+{%- if p != blank -%}
+  <article class="ccard">
+    {%- if label != blank -%}
+      <span class="ccard__chip">{{ label | escape }}</span>
+    {%- endif -%}
+
+    <a class="ccard__media" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+      {%- if p.featured_image -%}
+        {{ p.featured_image | image_url: width: 900 | image_tag: class: 'ccard__img', loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 1101px) 20vw, (min-width: 520px) 45vw, 92vw', alt: '' }}
+      {%- endif -%}
+    </a>
+
+    {%- if sub != blank -%}
+      <p class="ccard__sub">{{ sub | escape }}</p>
+    {%- endif -%}
+    <h3 class="ccard__title"><a href="{{ p.url }}">{{ p.title | escape }}</a></h3>
+
+    {%- if feats_raw != blank -%}
+      <ul class="ccard__list" role="list">
+        {%- for f in feats -%}
+          {%- assign ft = f | strip -%}
+          {%- if ft != blank -%}
+            <li class="ccard__feat">
+              <svg class="ccard__check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg>
+              <span>{{ ft | escape }}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <div class="ccard__foot">
+      <span class="ccard__price">{{ p.price | money }}</span>
+      <a class="ccard__btn" href="{{ p.url }}">{{ btn | escape }}</a>
+    </div>
+  </article>
+{%- endif -%}
+
+{% stylesheet %}
+.ccard {
+  --line: #E9DFCB;
+  --brown: #7B5B3B;
+  --ink: #2f2a20;
+  --muted: #6a5d4c;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(14px, 1.05vw, 27px);
+  border: 1px solid var(--line);
+  border-radius: clamp(12px, .86vw, 22px);
+  background: #fff;
+  font-family: "Sofia Sans", Arial, sans-serif;
+  box-sizing: border-box;
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+.ccard *, .ccard *::before, .ccard *::after { box-sizing: border-box; }
+.ccard:hover { border-color: #D8C7A5; box-shadow: 0 10px 30px rgba(122, 79, 42, .10); }
+
+.ccard .ccard__chip {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: clamp(6px, .5vw, 12px) clamp(10px, .5vw, 13px);
+  border-radius: 4px;
+  background: #EEE0C8;
+  font-weight: 500;
+  font-size: clamp(11px, .5vw, 13px);
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ccard .ccard__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 368 / 280;
+  margin-top: clamp(4px, .4vw, 10px);
+}
+.ccard .ccard__img { width: 100%; height: 100%; object-fit: contain; }
+
+.ccard .ccard__sub {
+  margin: clamp(10px, .8vw, 20px) 0 0;
+  max-width: none;
+  font-weight: 400;
+  font-size: clamp(13px, .6vw, 15px);
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.ccard .ccard__title {
+  margin: clamp(8px, .7vw, 18px) 0 0;
+  font-weight: 500;
+  font-size: clamp(20px, 1vw, 26px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  hyphens: none;
+  word-break: normal;
+}
+.ccard .ccard__title a { color: inherit; text-decoration: none; }
+
+.ccard .ccard__list {
+  margin: clamp(14px, 1.6vw, 40px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, .55vw, 14px);
+}
+.ccard .ccard__feat {
+  display: flex;
+  align-items: flex-start;
+  gap: .6em;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(14px, .7vw, 18px);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.ccard .ccard__check { flex: none; width: 1em; height: 1em; margin-top: .2em; color: var(--brown); }
+
+/* Footer pinned to the bottom; button wraps under the price if the card is narrow */
+.ccard .ccard__foot {
+  margin-top: auto;
+  padding-top: clamp(16px, 2.2vw, 56px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+.ccard .ccard__price {
+  font-weight: 500;
+  font-size: clamp(18px, .86vw, 22px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.ccard .ccard__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: clamp(40px, 1.9vw, 48px);
+  padding: 0 clamp(14px, .9vw, 22px);
+  border-radius: 6px;
+  background: var(--brown);
+  color: #fff;
+  font-weight: 500;
+  font-size: clamp(14px, .63vw, 16px);
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter .2s ease, transform .2s ease;
+}
+.ccard .ccard__btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.ccard .ccard__btn:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .ccard .ccard__title { font-size: 19px; }
+  .ccard .ccard__feat { font-size: 14px; }
+  .ccard .ccard__price { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccard, .ccard .ccard__btn { transition: none; }
+}
+{% endstylesheet %}

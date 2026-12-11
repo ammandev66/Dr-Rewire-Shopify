@@ -1,0 +1,189 @@
+<section class="spair" id="spair-{{ section.id }}"
+  style="--cols-set: {{ section.settings.per_row }}; --pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px; --pt-m: {{ section.settings.padding_top_mobile }}px; --pb-m: {{ section.settings.padding_bottom_mobile }}px;"
+  {{ section.shopify_attributes }}>
+  <div class="spair__inner">
+    <ul class="spair__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign img = block.settings.image -%}
+        <li class="spair__item" {{ block.shopify_attributes }}>
+          <article class="story">
+            {%- if img != blank -%}
+              <div class="story__media">
+                {{ img | image_url: width: 1600 | image_tag: class: 'story__img', loading: 'lazy', widths: '500, 800, 1100, 1400, 1600', sizes: '(min-width: 860px) 46vw, 92vw', alt: img.alt | default: block.settings.title }}
+              </div>
+            {%- endif -%}
+            <div class="story__body">
+              {%- if block.settings.title != blank -%}
+                <h2 class="story__title">{{ block.settings.title | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p class="story__text">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank and block.settings.link != blank -%}
+                <a class="story__btn" href="{{ block.settings.link }}">{{ block.settings.button_label | escape }}</a>
+              {%- endif -%}
+            </div>
+          </article>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.disclaimer != blank -%}
+      <p class="spair__disclaimer">{{ section.settings.disclaimer | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.spair { --cols: var(--cols-set, 2); }
+
+.spair {
+  --gap: clamp(12px, .86vw, 22px);
+  width: 100%;
+  padding-block: var(--pt) var(--pb);
+  background: #fff;
+  font-family: "Sofia Sans", Arial, sans-serif;
+  box-sizing: border-box;
+}
+.spair *, .spair *::before, .spair *::after { box-sizing: border-box; }
+
+.spair .spair__inner {
+  max-width: 2550px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3.1vw, 79px);
+}
+
+/* Grid: column width follows --cols, last row centered */
+.spair .spair__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(28px, 3vw, 76px) var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spair .spair__item {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  max-width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.spair .story { display: flex; flex-direction: column; width: 100%; }
+.spair .story__media {
+  aspect-ratio: 1188 / 888;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #E9DFCB;
+}
+.spair .story__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.spair .story__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(18px, 1.9vw, 48px) clamp(4px, .6vw, 15px) 0;
+}
+.spair .story__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(24px, 1.73vw, 44px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2f2a20;
+}
+.spair .story__text {
+  margin: clamp(10px, 1vw, 26px) 0 0;
+  max-width: 28em;
+  font-weight: 400;
+  font-size: clamp(15px, .86vw, 22px);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #6a5d4c;
+  text-wrap: pretty;
+}
+/* Button pinned to the bottom so buttons line up across columns */
+.spair .story__btn {
+  align-self: flex-start;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(130px, 11.8vw, 300px);
+  min-height: clamp(42px, 2.5vw, 64px);
+  padding: 0 clamp(16px, 1.2vw, 30px);
+  border-radius: 6px;
+  background: linear-gradient(90deg, #8B6B44 0%, #5E4528 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(14px, .75vw, 19px);
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter .2s ease, transform .2s ease;
+}
+.spair .story__text + .story__btn { margin-top: clamp(24px, 3.2vw, 82px); }
+.spair .story__btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.spair .story__btn:focus-visible { outline: 2px solid #5E4528; outline-offset: 3px; }
+
+.spair .spair__disclaimer {
+  margin: clamp(20px, 2vw, 50px) 0 0;
+  font-size: clamp(12px, .72vw, 18px);
+  line-height: 1.5;
+  color: #6a5d4c;
+}
+
+/* Responsive: whole columns only, 2 > 1 */
+@media (max-width: 859px) {
+  .spair { --cols: 1 !important; padding-block: var(--pt-m) var(--pb-m); }
+  .spair .spair__inner { padding-inline: 16px; }
+  .spair .story__title { font-size: 26px; }
+  .spair .story__btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spair .story__btn { transition: none; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Story pair",
+  "settings": [
+    { "type": "range", "id": "per_row", "label": "Columns (desktop)", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer (optional)", "info": "Needed for the * claims. Shown under the stories." },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 150, "step": 5, "unit": "px", "default": 50 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 150, "step": 5, "unit": "px", "default": 50 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 25 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 25 }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Shown 4:3. Upload 1600px wide or more." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Daily support" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Discover targeted nutritional support for focus, mood and everyday energy. Explore the Rewire Labs collection and find your starting point.*" },
+        { "type": "text", "id": "button_label", "label": "Button text", "default": "Explore supplements" },
+        { "type": "url", "id": "link", "label": "Button link", "info": "Optional. Empty = the button is hidden." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Story pair",
+      "blocks": [
+        { "type": "story", "settings": { "title": "Daily support" } },
+        { "type": "story", "settings": { "title": "4 Brains DNA Test", "text": "Explore a more personal starting point. The 4 Brains DNA Test includes a report with supplement and lifestyle guidance.", "button_label": "Explore the test" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

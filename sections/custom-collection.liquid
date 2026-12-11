@@ -1,0 +1,434 @@
+{%- liquid
+  assign items = blank
+  assign needs_fetch = false
+  assign limit = section.settings.limit
+
+  if recommendations.performed
+    if recommendations.products_count > 0
+      assign items = recommendations.products
+    elsif section.settings.collection != blank
+      assign items = section.settings.collection.products
+    endif
+  elsif section.settings.source == 'recommendations' and product != blank
+    assign needs_fetch = true
+  elsif section.settings.collection != blank
+    assign items = section.settings.collection.products
+  endif
+
+  assign link_url = section.settings.link_url | default: section.settings.collection.url
+-%}
+
+<section class="shop-cards{% if section.settings.blend %} is-blend{% endif %}" id="shop-cards-{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="shop-cards__inner">
+    <header class="shop-cards__head">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="shop-cards__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank and link_url != blank -%}
+        <a class="shop-cards__link" href="{{ link_url }}">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </header>
+
+    {%- if needs_fetch -%}
+      <ul class="shop-cards__grid" role="list" data-grid
+        data-recs-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}&intent={{ section.settings.intent }}">
+        {%- for i in (1..3) -%}
+          <li class="shop-cards__item"><div class="shop-card shop-card--skeleton"></div></li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <ul class="shop-cards__grid" role="list" data-grid>
+        {%- assign shown = 0 -%}
+        {%- for p in items -%}
+          {%- if product != blank and p.id == product.id -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- assign label = p.metafields.custom.card_label.value | default: p.type -%}
+          {%- assign sub = p.metafields.custom.card_subtitle.value -%}
+          {%- assign summary = p.metafields.custom.card_summary.value | default: p.description | strip_html | truncate: 80 -%}
+          <li class="shop-cards__item">
+            <article class="shop-card">
+              <div class="shop-card__media">
+                {%- if label != blank -%}
+                  <span class="shop-card__label">{{ label | escape }}</span>
+                {%- endif -%}
+                <a class="shop-card__imglink" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+                  {%- if p.featured_image -%}
+                    {{ p.featured_image | image_url: width: 900 | image_tag: class: 'shop-card__img', loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 960px) 30vw, (min-width: 520px) 45vw, 92vw', alt: '' }}
+                  {%- endif -%}
+                </a>
+              </div>
+
+              <div class="shop-card__body">
+                <h3 class="shop-card__title"><a href="{{ p.url }}">{{ p.title | escape }}</a></h3>
+                {%- if sub != blank -%}
+                  <p class="shop-card__sub">{{ sub | escape }}</p>
+                {%- endif -%}
+                {%- if summary != blank -%}
+                  <p class="shop-card__summary">{{ summary | escape }}</p>
+                {%- endif -%}
+                <div class="shop-card__foot">
+                  <span class="shop-card__price">{{ p.price | money }}</span>
+                {%- assign qa_variant = p.selected_or_first_available_variant -%}
+                {%- if section.settings.quick_add and p.variants.size == 1 and qa_variant.available -%}
+                <button type="button" class="shop-card__btn" data-quick-add data-variant-id="{{ qa_variant.id }}" data-label="{{ section.settings.button_label | escape }}">{{ section.settings.button_label | escape }}</button>
+                {%- elsif section.settings.quick_add and p.variants.size == 1 -%}
+                <button type="button" class="shop-card__btn" disabled>Sold out</button>
+                {%- else -%}
+                <a class="shop-card__btn" href="{{ p.url }}">{{ section.settings.button_label | escape }}</a>
+                {%- endif -%}
+                </div>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if shown == 0 and request.design_mode -%}
+        <p class="shop-cards__empty">Select a collection in this section's settings.</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if needs_fetch -%}
+<script>
+  (function () {
+    var root = document.getElementById('shop-cards-{{ section.id }}');
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = '1';
+    var grid = root.querySelector('[data-recs-url]');
+    if (!grid) return;
+    fetch(grid.dataset.recsUrl)
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var fresh = doc.querySelector('#shop-cards-{{ section.id }} [data-grid]');
+        if (fresh && fresh.children.length) { grid.replaceWith(fresh); }
+        else { root.hidden = true; }
+      })
+      .catch(function () { root.hidden = true; });
+  })();
+</script>
+{%- endif -%}
+
+{%- if section.settings.quick_add -%}
+<script>
+  (function () {
+    var root = document.getElementById('shop-cards-{{ section.id }}');
+    if (!root || root.dataset.qaBound) return;
+    root.dataset.qaBound = '1';
+
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-quick-add]');
+      if (!btn || btn.disabled) return;
+
+      var cart = document.querySelector('cart-drawer') || document.querySelector('cart-notification');
+      var label = btn.dataset.label;
+
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.textContent = 'Adding…';
+
+      var body = { id: Number(btn.dataset.variantId), quantity: 1 };
+      if (cart && cart.getSectionsToRender) {
+        body.sections = cart.getSectionsToRender().map(function (s) { return s.id; }).join(',');
+        body.sections_url = window.location.pathname;
+      }
+
+      function reset(text, delay) {
+        setTimeout(function () {
+          btn.textContent = text || label;
+          btn.disabled = false;
+          btn.removeAttribute('aria-busy');
+        }, delay || 0);
+      }
+
+      fetch(routes.cart_add_url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/javascript',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify(body)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (state) {
+          if (state.status) {            // Shopify error (sold out, limit reached)
+            btn.textContent = state.description || 'Unavailable';
+            reset(label, 2500);
+            return;
+          }
+          if (cart && cart.renderContents) {
+            if (cart.setActiveElement) cart.setActiveElement(btn);
+            cart.renderContents(state);
+          } else {
+            window.location.href = routes.cart_url;
+            return;
+          }
+          reset();
+        })
+        .catch(function () {
+          btn.textContent = 'Try again';
+          reset(label, 2500);
+        });
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% stylesheet %}
+.shop-cards {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Sofia Sans", Arial, sans-serif;
+}
+.shop-cards[hidden] { display: none; }
+.shop-cards *, .shop-cards *::before, .shop-cards *::after { box-sizing: border-box; }
+
+.shop-cards .shop-cards__inner {
+  max-width: 2550px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4.7vw, 120px);
+  padding-block: clamp(28px, 2.6vw, 66px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.55vw, 65px);
+}
+
+/* Header */
+.shop-cards .shop-cards__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.shop-cards .shop-cards__heading {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(28px, 2.59vw, 66px);
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2f2a20;
+}
+.shop-cards .shop-cards__link {
+  font-weight: 500;
+  font-size: clamp(14px, 1.02vw, 26px);
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #8a6b45;
+  text-decoration: none;
+}
+.shop-cards .shop-cards__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Grid */
+.shop-cards .shop-cards__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-inline: clamp(0px, 5.1vw, 130px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 5.9vw, 152px);
+}
+.shop-cards .shop-cards__item { display: flex; min-width: 0; margin: 0; padding: 0; }
+
+/* Card */
+.shop-cards .shop-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: clamp(10px, .67vw, 17px);
+  border: 1px solid #E9DFCB;
+  border-radius: clamp(14px, 1.18vw, 30px);
+  background: #fff;
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+.shop-cards .shop-card:hover { border-color: #D8C7A5; box-shadow: 0 10px 30px rgba(122, 79, 42, .10); }
+
+.shop-cards .shop-card__media {
+  position: relative;
+  aspect-ratio: 558 / 472;
+  border-radius: clamp(10px, .94vw, 24px);
+  background: linear-gradient(180deg, #F9F5ED 0%, #F0E6D3 100%);
+  overflow: hidden;
+}
+.shop-cards .shop-card__label {
+  position: absolute;
+  z-index: 1;
+  top: clamp(10px, .9vw, 23px);
+  left: clamp(10px, .63vw, 16px);
+  right: 10px;
+  font-weight: 500;
+  font-size: clamp(12px, .78vw, 20px);
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #8a6b45;
+}
+.shop-cards .shop-card__imglink {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13% 8% 3%;
+}
+.shop-cards .shop-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.shop-cards .shop-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, .5vw, 12px);
+  padding: clamp(14px, 1.2vw, 30px) clamp(8px, .63vw, 16px) clamp(6px, .5vw, 12px);
+  min-width: 0;
+}
+.shop-cards .shop-card__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(20px, 1.65vw, 42px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2f2a20;
+}
+.shop-cards .shop-card__title a { color: inherit; text-decoration: none; }
+.shop-cards .shop-card__sub,
+.shop-cards .shop-card__summary {
+  margin: 0;
+  max-width: none;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #6a5d4c;
+}
+.shop-cards .shop-card__sub { font-size: clamp(14px, 1.02vw, 26px); line-height: 1.4; }
+.shop-cards .shop-card__summary {
+  margin-top: clamp(4px, .6vw, 14px);
+  font-size: clamp(15px, 1.1vw, 28px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.shop-cards .shop-card__foot {
+  margin-top: auto;
+  padding-top: clamp(16px, 2.4vw, 60px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shop-cards .shop-card__price {
+  font-weight: 500;
+  font-size: clamp(20px, 1.41vw, 36px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #2f2a20;
+}
+.shop-cards .shop-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(44px, 2.67vw, 68px);
+  min-width: clamp(110px, 8.6vw, 220px);
+  padding: 0 clamp(16px, 1.2vw, 30px);
+  border-radius: clamp(8px, .47vw, 12px);
+  background: linear-gradient(90deg, #8B6B44 0%, #5E4528 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(15px, 1.02vw, 26px);
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter .2s ease, transform .2s ease;
+}
+.shop-cards .shop-card__btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.shop-cards .shop-card__btn:focus-visible { outline: 2px solid #5E4528; outline-offset: 3px; }
+
+/* Skeleton while recommendations load */
+.shop-cards .shop-card--skeleton {
+  aspect-ratio: 592 / 913;
+  background: linear-gradient(180deg, #FAF6EF 0%, #F0E6D3 100%);
+  animation: shop-cards-pulse 1.4s ease-in-out infinite;
+}
+.shop-cards button.shop-card__btn {
+  border: 0;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+}
+.shop-cards .shop-card__btn:disabled {
+  cursor: not-allowed;
+  filter: grayscale(.4) brightness(1.15);
+  transform: none;
+}
+.shop-cards .shop-card__btn[aria-busy="true"] { cursor: progress; }
+@keyframes shop-cards-pulse { 50% { opacity: .55; } }
+
+.shop-cards .shop-cards__empty { margin: 0; color: #6a5d4c; }
+
+/* 2 columns; an odd last card is centered at the same width */
+@media (max-width: 959px) {
+  .shop-cards .shop-cards__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-inline: 0; }
+  .shop-cards .shop-cards__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 24px) / 2);
+    justify-self: center;
+  }
+}
+/* Phone: 1 column */
+@media (max-width: 519px) {
+  .shop-cards .shop-cards__grid { grid-template-columns: 1fr; }
+  .shop-cards .shop-cards__item:last-child:nth-child(odd) { grid-column: auto; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-cards .shop-card, .shop-cards .shop-card__btn { transition: none; }
+  .shop-cards .shop-card--skeleton { animation: none; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product cards",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore more daily support." },
+    { "type": "text", "id": "link_label", "label": "Top-right link text", "default": "View all supplements" },
+    { "type": "url", "id": "link_url", "label": "Top-right link", "info": "Empty = uses the selected collection's page" },
+    { "type": "header", "content": "Products" },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Product source",
+      "default": "collection",
+      "options": [
+        { "value": "collection", "label": "Collection" },
+        { "value": "recommendations", "label": "Automatic recommendations (product pages)" }
+      ]
+    },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Used for 'Collection', and as the fallback when recommendations are unavailable" },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "Recommendation type",
+      "default": "related",
+      "options": [
+        { "value": "related", "label": "Related" },
+        { "value": "complementary", "label": "Complementary" }
+      ]
+    },
+    { "type": "range", "id": "limit", "label": "Number of products", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "text", "id": "button_label", "label": "Button text", "default": "Shop now" },
+    { "type": "checkbox", "id": "quick_add", "label": "Quick add to cart (single-variant products only)", "default": true },
+    { "type": "checkbox", "id": "blend", "label": "Blend white image backgrounds into the card", "default": true }
+  ],
+  "presets": [{ "name": "Product cards" }]
+}
+{% endschema %}

@@ -1,0 +1,231 @@
+
+<section class="faq" id="faq-{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="faq__inner">
+    <div class="faq__left">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="faq__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtext != blank -%}
+        <p class="faq__sub">{{ section.settings.subtext | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        {%- assign is_open = false -%}
+        {%- if section.settings.open_first and forloop.first -%}{%- assign is_open = true -%}{%- endif -%}
+        <div class="faq__item{% if is_open %} is-open{% endif %}" {{ block.shopify_attributes }}>
+          <h3 class="faq__q">
+            <button class="faq__trigger" type="button"
+              aria-expanded="{{ is_open }}"
+              aria-controls="faq-panel-{{ block.id }}">
+              <span>{{ block.settings.question | escape }}</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-panel-{{ block.id }}" role="region">
+            <div class="faq__panel-clip">
+              <p class="faq__answer">{{ block.settings.answer | escape }}</p>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('faq-{{ section.id }}');
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = '1';
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest('.faq__trigger');
+      if (!btn || !root.contains(btn)) return;
+      var item = btn.closest('.faq__item');
+      var open = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open);
+    });
+  })();
+</script>
+
+{% stylesheet %}
+.faq {
+  --faq-ease: cubic-bezier(.4, 0, .2, 1);
+  --faq-pad: clamp(18px, 2.2vw, 56px);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5EDDF 100%);
+  font-family: "Sofia Sans", Arial, sans-serif;
+  box-sizing: border-box;
+  width: 100%;
+}
+.faq *, .faq *::before, .faq *::after { box-sizing: border-box; }
+
+.faq .faq__inner {
+  max-width: 2550px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4.7vw, 120px);
+  padding-block: clamp(24px, 2.3vw, 59px) clamp(24px, 1.6vw, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  column-gap: clamp(20px, 2.25vw, 57px);
+  align-items: start;
+}
+
+/* Left column */
+.faq .faq__left {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vw, 76px);
+  padding-top: clamp(0px, 1.8vw, 46px);
+  min-width: 0;
+}
+.faq .faq__heading {
+  margin: 0;
+  max-width: 7em;
+  font-weight: 700;
+  font-size: clamp(28px, 2.59vw, 66px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2f2a20;
+  text-wrap: balance;
+}
+.faq .faq__sub {
+  margin: 0;
+  max-width: 16em;
+  font-weight: 400;
+  font-size: clamp(15px, 1.25vw, 32px);
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #6a5d4c;
+  text-wrap: balance;
+}
+
+/* Accordion */
+.faq .faq__list { min-width: 0; }
+.faq .faq__item { border-top: 1px solid rgba(122, 79, 42, .16); }
+
+.faq .faq__q { margin: 0; font: inherit; }
+.faq .faq__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: var(--faq-pad) 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: clamp(16px, 1.29vw, 33px);
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2f2a20;
+  transition: padding-bottom .4s var(--faq-ease);
+}
+.faq .faq__trigger:focus-visible { outline: 2px solid #8a6b45; outline-offset: 2px; }
+.faq .faq__item.is-open .faq__trigger { padding-bottom: clamp(8px, .9vw, 22px); }
+
+/* Plus to minus icon */
+.faq .faq__icon {
+  position: relative;
+  flex: none;
+  width: clamp(12px, .9vw, 22px);
+  height: clamp(12px, .9vw, 22px);
+  margin-right: clamp(0px, .3vw, 8px);
+}
+.faq .faq__icon::before,
+.faq .faq__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0;
+  width: 100%; height: 1.5px;
+  margin-top: -.75px;
+  background: #8a6b45;
+  transition: transform .35s var(--faq-ease);
+}
+.faq .faq__icon::after { transform: rotate(90deg); }
+.faq .faq__item.is-open .faq__icon::after { transform: rotate(0deg); }
+
+/* Height animation */
+.faq .faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .4s var(--faq-ease), visibility 0s linear .4s;
+}
+.faq .faq__item.is-open .faq__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows .4s var(--faq-ease), visibility 0s;
+}
+.faq .faq__panel-clip { overflow: hidden; min-height: 0; }
+.faq .faq__answer {
+  margin: 0;
+  max-width: 40em;
+  padding-bottom: var(--faq-pad);
+  font-weight: 400;
+  font-size: clamp(14px, 1.18vw, 30px);
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: #6a5d4c;
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .3s ease, transform .4s var(--faq-ease);
+}
+.faq .faq__item.is-open .faq__answer { opacity: 1; transform: none; transition-delay: .1s; }
+
+/* Stack below 768px */
+@media (max-width: 767px) {
+  .faq .faq__inner { grid-template-columns: 1fr; row-gap: clamp(8px, 4vw, 24px); }
+  .faq .faq__left { padding-top: 0; gap: 14px; }
+  .faq .faq__heading { max-width: none; }
+  .faq .faq__sub { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq .faq__trigger,
+  .faq .faq__panel,
+  .faq .faq__answer,
+  .faq .faq__icon::before,
+  .faq .faq__icon::after { transition: none; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FAQ accordion",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A little more clarity." },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Get to know your formula before it becomes your routine." },
+    { "type": "checkbox", "id": "open_first", "label": "Open first item by default", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What does Focus support?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Add answer here." }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "FAQ accordion",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "What does Focus support?", "answer": "Focus is formulated to support attention, motivation and everyday energy in a chewable format.*" } },
+        { "type": "faq", "settings": { "question": "How many tablets are in a bottle?", "answer": "Add answer here." } },
+        { "type": "faq", "settings": { "question": "Where can I review the complete label?", "answer": "Add answer here." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

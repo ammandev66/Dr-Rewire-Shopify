@@ -1,0 +1,249 @@
+{%- liquid
+  assign col = section.settings.collection
+  assign link_url = section.settings.link_url | default: col.url
+-%}
+<section class="ccards" id="ccards-{{ section.id }}"
+  style="--cols-set: {{ section.settings.per_row }}; --pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px; --pt-m: {{ section.settings.padding_top_mobile }}px; --pb-m: {{ section.settings.padding_bottom_mobile }}px;"
+  {{ section.shopify_attributes }}>
+  <div class="ccards__inner">
+    <header class="ccards__head">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ccards__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank and link_url != blank -%}
+        <a class="ccards__viewall" href="{{ link_url }}">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </header>
+
+    {%- if col != blank and col.products_count > 0 -%}
+      <ul class="ccards__grid" role="list" data-ccards-track>
+        {%- for p in col.products limit: section.settings.limit -%}
+          <li class="ccards__item">
+            {%- render 'collection-card', card_product: p, button_label: section.settings.button_label -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="ccards__dots" data-ccards-dots aria-hidden="true"></div>
+    {%- elsif request.design_mode -%}
+      <p class="ccards__empty">Select a collection with products in this section's settings.</p>
+    {%- endif -%}
+
+    {%- if section.settings.disclaimer != blank -%}
+      <p class="ccards__disclaimer">{{ section.settings.disclaimer | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('ccards-{{ section.id }}');
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = '1';
+    var track = root.querySelector('[data-ccards-track]');
+    var dotsBox = root.querySelector('[data-ccards-dots]');
+    if (!track || !dotsBox) return;
+    var items = [].slice.call(track.children);
+    var dots = [];
+
+    function cols() {
+      var v = parseInt(getComputedStyle(root).getPropertyValue('--cols'), 10);
+      return v > 0 ? v : 1;
+    }
+    function pages() { return Math.max(1, Math.ceil(items.length / cols())); }
+
+    function build() {
+      dotsBox.innerHTML = '';
+      dots = [];
+      var n = pages();
+      for (var i = 0; i < n; i++) {
+        (function (i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ccards__dot';
+          b.setAttribute('aria-label', 'Go to page ' + (i + 1));
+          b.addEventListener('click', function () {
+            var target = items[Math.min(i * cols(), items.length - 1)];
+            track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+          });
+          dotsBox.appendChild(b);
+          dots.push(b);
+        })(i);
+      }
+      update();
+    }
+
+    function update() {
+      var x = track.scrollLeft, best = 0, bestD = Infinity;
+      items.forEach(function (item, i) {
+        var d = Math.abs(item.offsetLeft - track.offsetLeft - x);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      var page = Math.floor(best / cols());
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) page = dots.length - 1;
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === page); });
+    }
+
+    var t, r;
+    track.addEventListener('scroll', function () { cancelAnimationFrame(t); t = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', function () { clearTimeout(r); r = setTimeout(build, 150); });
+    build();
+  })();
+</script>
+
+{% stylesheet %}
+.ccards { --cols: var(--cols-set, 5); }
+
+.ccards {
+  --line: #E9DFCB;
+  --brown: #7B5B3B;
+  --ink: #2f2a20;
+  --muted: #6a5d4c;
+  width: 100%;
+  padding-block: var(--pt) var(--pb);
+  background: linear-gradient(180deg, #FAF7F2 0%, #FFFFFF 100%);
+  font-family: "Sofia Sans", Arial, sans-serif;
+  box-sizing: border-box;
+}
+.ccards *, .ccards *::before, .ccards *::after { box-sizing: border-box; }
+
+.ccards .ccards__inner {
+  max-width: 2550px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3.15vw, 81px);
+}
+
+/* Header */
+.ccards .ccards__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: clamp(20px, 2.4vw, 62px);
+}
+.ccards .ccards__heading {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(26px, 1.8vw, 46px);
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.ccards .ccards__viewall {
+  font-weight: 400;
+  font-size: clamp(14px, .86vw, 22px);
+  color: var(--ink);
+  text-decoration: none;
+}
+.ccards .ccards__viewall:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Grid: card width follows --cols, last row centered */
+.ccards .ccards__grid {
+  --gap: clamp(12px, 2.64vw, 68px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ccards .ccards__item {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  max-width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.ccards .ccards__dots { display: none; }
+.ccards .ccards__empty { margin: 0; padding: 40px 16px; text-align: center; color: var(--muted); }
+.ccards .ccards__disclaimer {
+  margin: clamp(16px, 1.4vw, 36px) 0 0;
+  font-size: clamp(12px, .72vw, 18px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Responsive: only whole cards, never a half card ---------- */
+@media (max-width: 1399px) {
+  .ccards { --cols: min(var(--cols-set, 5), 4) !important; }
+}
+@media (max-width: 1099px) {
+  .ccards { --cols: min(var(--cols-set, 5), 3) !important; }
+}
+
+/* 859px and below: swipe carousel, 2 whole cards per view */
+@media (max-width: 859px) {
+  .ccards { --cols: 2 !important; padding-block: var(--pt-m) var(--pb-m); }
+  .ccards .ccards__inner { padding-inline: 16px; }
+  .ccards .ccards__heading { font-size: 26px; }
+
+  .ccards .ccards__grid {
+    --gap: 14px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+  }
+  .ccards .ccards__grid::-webkit-scrollbar { display: none; }
+  .ccards .ccards__item { scroll-snap-align: start; }
+
+  .ccards .ccards__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .ccards .ccards__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #D8C7A5;
+    cursor: pointer;
+    transition: width .25s ease, background-color .25s ease;
+  }
+  .ccards .ccards__dot.is-active { width: 22px; border-radius: 999px; background: var(--brown); }
+}
+
+/* 559px and below: 1 whole card per view */
+@media (max-width: 559px) {
+  .ccards { --cols: 1 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccards .ccards__grid { scroll-behavior: auto; }
+  .ccards .ccards__dot { transition: none; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Custom Collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop Daily Supplements" },
+    { "type": "text", "id": "link_label", "label": "Top-right link text", "default": "View all" },
+    { "type": "url", "id": "link_url", "label": "Top-right link", "info": "Empty = the selected collection's page" },
+    { "type": "header", "content": "Products" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Number of products", "min": 2, "max": 10, "step": 1, "default": 5 },
+    { "type": "range", "id": "per_row", "label": "Cards per row (desktop)", "min": 3, "max": 5, "step": 1, "default": 5 },
+    { "type": "text", "id": "button_label", "label": "Button text", "default": "Shop now" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer (optional)", "info": "Shown under the cards. Needed for the * claims." },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 150, "step": 5, "unit": "px", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 150, "step": 5, "unit": "px", "default": 60 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 30 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 30 }
+  ],
+  "presets": [{ "name": "Collection cards" }]
+}
+{% endschema %}

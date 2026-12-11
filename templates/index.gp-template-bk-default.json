@@ -1,0 +1,700 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_Ww8JDq": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_i88dfX": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h1><strong>GET YOUR CODE</strong></h1>",
+            "heading_size": "hxl"
+          }
+        },
+        "text_AkXGih": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Take the <strong>Dr. Rewire Brain DNA Test </strong>to reveal the genetic patterns affecting your <strong>stress</strong>, <strong>sleep</strong>, <strong>focus</strong>, <strong>mood</strong>, and <strong>motivation</strong>. And get a <strong>personalized roadmap to</strong> <strong>rewiring your performance.</strong></p>"
+          }
+        },
+        "button_LWeYBJ": {
+          "type": "button",
+          "settings": {
+            "button_label": "Click Here for Your Dr. Rewire Brain DNA Test",
+            "button_link": "shopify://products/dr-rewire-brain-dna-test",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        },
+        "text_JnECGm": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At-home cheek swab | 16-page personalized report | Actionable lifestyle strategies</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_i88dfX",
+        "text_AkXGih",
+        "button_LWeYBJ",
+        "text_JnECGm"
+      ],
+      "name": "Different Header",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "video": {
+      "type": "video",
+      "custom_css": [],
+      "settings": {
+        "heading": "Your Brain Holds the Code For Your Performance",
+        "heading_size": "h1",
+        "cover_image": "shopify://shop_images/thumbnail.png",
+        "video_url": "https://youtu.be/uKR2vV2X2gc",
+        "description": "Dr. Rewire Brain DNA Test is the brain performance test.",
+        "full_width": false,
+        "color_scheme": "inverse",
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
+    "multicolumn_q4HCkt": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_kfLnXx": {
+          "type": "column",
+          "settings": {
+            "title": "Uncover the Root Causes of Your Symptoms",
+            "text": "<p>🚩 Anxiety</p><p>🚩 Sleep Struggles</p><p>🚩 ADHD & Focus Issues</p><p>🚩 Depression</p><p>🚩 Brain Fog</p><p>🚩 Digestive Imbalances</p><p></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_iMg3XV": {
+          "type": "column",
+          "settings": {
+            "title": "Get the Answers You Need To",
+            "text": "<p>✅ Optimize Your Sleep</p><p>✅ Eliminate anxiety & build bulletproof immunity</p><p>✅ Maximize your health</p><p>✅ Create razor sharp mental focus</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_kfLnXx",
+        "column_iMg3XV"
+      ],
+      "settings": {
+        "title": "We give personalized solutions to tackle any limitations in your genes with science backed recommendations.",
+        "heading_size": "h2",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "Order My Dr. Rewire Brain DNA Test",
+        "button_link": "shopify://products/dr-rewire-brain-dna-test",
+        "color_scheme": "background-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_banner_7nPCHU": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_aWgjJK": {
+          "type": "heading",
+          "settings": {
+            "heading": "What’s Inside Your Results",
+            "heading_size": "h1"
+          }
+        },
+        "text_tUnWQg": {
+          "type": "text",
+          "settings": {
+            "text": "Dr. Rewire's 4 Pillars of Brain Performance",
+            "text_style": "body"
+          }
+        },
+        "buttons_NwmX7a": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Your DNA Is the Code. Let’s Decode It Together.",
+            "button_link_1": "shopify://products/dr-rewire-brain-dna-test",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_aWgjJK",
+        "text_tUnWQg",
+        "buttons_NwmX7a"
+      ],
+      "name": "4 Pillars",
+      "settings": {
+        "image": "shopify://shop_images/background_header.png",
+        "image_overlay_opacity": 0,
+        "image_height": "small",
+        "adapt_height_first_image": false,
+        "desktop_content_position": "middle-center",
+        "show_text_box": true,
+        "desktop_content_alignment": "center",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": true
+      }
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "blocks": {
+        "column1": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Asset_4_2x-8.png",
+            "title": "Motivation & Mindset:",
+            "text": "<p>Understand how your genes influence drive, focus, and self-doubt—and how to shift it.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column2": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Asset_5_2x-8.png",
+            "title": "Relationships & Connection:",
+            "text": "<p>Discover your social wiring, emotional intelligence, & communication patterns.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_tPzjah": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Asset_8_2x-8.png",
+            "title": "Stress Response:",
+            "text": "<p>See how your body is genetically wired to handle pressure, anxiety, and burnout.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Asset_7_2x-8.png",
+            "title": "Sleep & Recovery:",
+            "text": "<p>Learn how your genes impact your rest cycles, energy, and how to optimize for repair and regeneration.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column1",
+        "column2",
+        "column_tPzjah",
+        "column3"
+      ],
+      "settings": {
+        "title": "Your Dr. Rewire Brain DNA report isn’t just data, it’s a personalized guide designed to help you take control of four key areas:",
+        "heading_size": "h2",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "Order My Dr. Rewire Brain DNA Test Now",
+        "button_link": "shopify://products/dr-rewire-brain-dna-test",
+        "color_scheme": "background-1",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Talk about your brand</p>",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "disabled": true,
+      "custom_css": [
+        "h3 {text-align: center;}",
+        ".card__information .price {text-align: center;}",
+        ".card__information .price dd {margin: 0 auto;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "supplements",
+        "products_to_show": 9,
+        "columns_desktop": 3,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": true,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "image_with_text_UYpzjD": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_pQKDbA": {
+          "type": "heading",
+          "settings": {
+            "heading": "Why This Test Is a Game Changer",
+            "heading_size": "h0"
+          }
+        },
+        "text_YU9nEr": {
+          "type": "text",
+          "settings": {
+            "text": "<h2><strong>Most DNA tests stop at the data. We go further—with tailored solutions for your brain, your biology, and your next level.</strong></h2><p><strong>Not Just Data, A Personalized Roadmap: </strong>Science-backed, practical strategies tailored to your unique brain and body.</p><p><strong>Built for Mental & Physical Performance: </strong>We focus on key genetic markers that impact stress, sleep, mood, and resilience.</p><p><strong>Created by the Mental Performance Doctor: </strong>Dr. Rewire has worked with Fortune 500 teams, elite performers, and world-class entrepreneurs to help them rewire how they think, feel, and operate.</p><p></p><p>This isn’t a generic solution. It’s a personalized roadmap based on your genetic code, designed to help you become unshakable.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_KADRpW": {
+          "type": "button",
+          "settings": {
+            "button_label": "Order My Dr. Rewire Brain DNA Test",
+            "button_link": "shopify://products/dr-rewire-brain-dna-test"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pQKDbA",
+        "text_YU9nEr",
+        "button_KADRpW"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/dr_rewire_side_image_with_triange.png",
+        "height": "adapt",
+        "desktop_image_width": "small",
+        "layout": "text_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_rQdek3": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_MtpJjC": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h1><strong>What You’ll Get with Your Dr. Rewire Brain DNA Test:</strong></h1>",
+            "heading_size": "h1"
+          }
+        },
+        "text_rGkXtY": {
+          "type": "text",
+          "settings": {
+            "text": "<h3><strong>Most DNA tests stop at the data. We go further—with tailored solutions for your brain, your biology, and your next level.</strong></h3><p>At-home cheek swab test (fast and easy)</p><p>16-page digital report on your unique brain wiring</p><p>Easy to read results on every page</p><p>Personalized mental and lifestyle strategies</p><p>Supplement and nutrition suggestions</p><p>Access to Powered Up community (2 months gifted)</p><p>Message from Dr. Rewire to guide you</p>"
+          }
+        },
+        "button_XwzeTc": {
+          "type": "button",
+          "settings": {
+            "button_label": "Order My Dr. Rewire Brain DNA Test",
+            "button_link": "shopify://products/dr-rewire-brain-dna-test",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_MtpJjC",
+        "text_rGkXtY",
+        "button_XwzeTc"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "accent-1",
+        "full_width": false,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "featured_product_BJL8qL": {
+      "type": "featured-product",
+      "blocks": {
+        "title_iENd7A": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "text_dtEtfQ": {
+          "type": "text",
+          "settings": {
+            "text": "{{ section.settings.product.metafields.descriptors.subtitle.value }}",
+            "text_style": "subtitle"
+          }
+        },
+        "price_JLJkfd": {
+          "type": "price",
+          "settings": {}
+        },
+        "buy_buttons_nwcdGf": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        }
+      },
+      "block_order": [
+        "title_iENd7A",
+        "text_dtEtfQ",
+        "price_JLJkfd",
+        "buy_buttons_nwcdGf"
+      ],
+      "settings": {
+        "product": "dr-rewire-brain-dna-test",
+        "color_scheme": "background-1",
+        "secondary_background": false,
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "multicolumn_QUi3Dq": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_AYBrmH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/column_-_order_test.png",
+            "title": "Order Your Test Kit",
+            "text": "<p>Reserve your Dr. Rewire Brain DNA Test at a discounted price.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_RJkeQE": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/column_-_sample.png",
+            "title": "Collect Your Sample",
+            "text": "<p>A quick, painless cheek swab with step-by-step instructions.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_dMibdx": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/column_-_mail.png",
+            "title": "Mail It Back",
+            "text": "<p>Use the prepaid mailer included in your kit.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_AYBrmH",
+        "column_RJkeQE",
+        "column_dMibdx"
+      ],
+      "settings": {
+        "title": "The Order Process Is Simple",
+        "heading_size": "h1",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "Order My Brain DNA Test Now",
+        "button_link": "shopify://products/dr-rewire-brain-dna-test",
+        "color_scheme": "background-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_banner_EkqWgy": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_cHJUxz": {
+          "type": "heading",
+          "settings": {
+            "heading": "Don’t Let Symptoms Define Your Life",
+            "heading_size": "h1"
+          }
+        },
+        "text_PtcMg8": {
+          "type": "text",
+          "settings": {
+            "text": "You don’t have to live with low energy, brain fog, or stress. Decode your DNA, uncover the root cause, and make changes that are truly tailored to you.",
+            "text_style": "body"
+          }
+        },
+        "buttons_YzeTL9": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Order My Dr. Rewire Brain DNA Test Now",
+            "button_link_1": "shopify://products/dr-rewire-brain-dna-test",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "shopify://products/dr-rewire-brain-dna-test",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_cHJUxz",
+        "text_PtcMg8",
+        "buttons_YzeTL9"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/background_-_t_gold_test.png",
+        "image_overlay_opacity": 0,
+        "image_height": "small",
+        "adapt_height_first_image": false,
+        "desktop_content_position": "middle-center",
+        "show_text_box": true,
+        "desktop_content_alignment": "center",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": false
+      }
+    },
+    "collapsible_content_A4XVUq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_7ybnag": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How does the Dr. Rewire Brain DNA Test work?",
+            "icon": "check_mark",
+            "row_content": "<p>After placing your order, you’ll receive a simple at-home cheek swab kit in the mail. Just follow the instructions, return your sample in the prepaid envelope, and we take it from there. Once your results are ready, you’ll receive a 16-page personalized report along with a special video message from Dr. Rewire to guide you through your next steps.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Lw96yR": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does it take to get my results?",
+            "icon": "check_mark",
+            "row_content": "<p>Once we receive your completed sample at our lab, results typically take 7-10 business days to process. You’ll receive an email with your digital report as soon as it’s ready.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_TMkJUz": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What makes this DNA test different from others?",
+            "icon": "check_mark",
+            "row_content": "<p>Most DNA tests stop at giving you raw data or basic health recommendations. This test goes deeper. We focus specifically on the 4 Pillars of Brain Performance: Motivation & Mindset, Relationships & Connection, Stress Response, and Sleep & Recovery. You’ll get clear, science-backed action steps tailored to your brain’s unique wiring, curated by Dr. Rewire and his expert team.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Bt9MVg": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is this a medical test?",
+            "icon": "check_mark",
+            "row_content": "<p>The Dr. Rewire Brain DNA Test is not a medical diagnosis or treatment tool. It’s designed for educational and informational purposes to help you understand your genetic tendencies related to brain and behavioral performance. Always consult with your healthcare provider regarding medical conditions or treatments.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_xqGgw7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "I’ve done Other DNA tests, do I still need this one?",
+            "icon": "check_mark",
+            "row_content": "<p>Yes. While tests like 23andMe are great for ancestry and basic health traits, they don’t focus on the specific genetic markers that influence how your brain performs under pressure, how you recover, or how you process emotions and stress.</p><p>Our test is designed exclusively for mental performance—covering areas like mindset, motivation, energy, focus, and emotional regulation.</p><p>And for your peace of mind: <strong>We do not test for or store any personal genetic identifiers. </strong>We analyze only a select group of SNPs (genetic markers) that influence brain function. Your privacy is fully protected.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_DWjfYt": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Who is this test for?",
+            "icon": "check_mark",
+            "row_content": "<p>This test is for anyone who wants to understand themselves better and optimize their brain. Whether you’re a high performer, entrepreneur, parent, athlete, or just someone tired of brain fog, low energy, or emotional burnout...this test can help you finally get the clarity and direction you need.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_G8z986": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is the price of the Dr. Rewire Brain DNA Test?",
+            "icon": "check_mark",
+            "row_content": "<p>The Brain DNA Test is currently available for $599 (regular price $699) as part of a limited-time special offer.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_KwYCcr": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What’s included with my purchase?",
+            "icon": "check_mark",
+            "row_content": "<p>Your Brain DNA Test includes the at-home cheek swab kit, free return shipping, a 16-page personalized report, actionable recommendations for mindset, lifestyle, and supplements, a video message from Dr. Rewire explaining your results, and 2 months of free access to the Powered Up community with weekly Q&A calls and exclusive resources.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_7ybnag",
+        "collapsible_row_Lw96yR",
+        "collapsible_row_TMkJUz",
+        "collapsible_row_Bt9MVg",
+        "collapsible_row_xqGgw7",
+        "collapsible_row_DWjfYt",
+        "collapsible_row_G8z986",
+        "collapsible_row_KwYCcr"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "background-1",
+        "container_color_scheme": "background-2",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_banner_gzHKhQ": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_d9yGCX": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your brain is the foundation of your potential.",
+            "heading_size": "h1"
+          }
+        },
+        "text_cyiBQR": {
+          "type": "text",
+          "settings": {
+            "text": "Order the Dr. Rewire Brain DNA Test today to start your journey toward peak health and performance.",
+            "text_style": "body"
+          }
+        },
+        "buttons_EmtDT6": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Your DNA Is the Code. Let’s Decode It Together.",
+            "button_link_1": "shopify://products/dr-rewire-brain-dna-test",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_d9yGCX",
+        "text_cyiBQR",
+        "buttons_EmtDT6"
+      ],
+      "name": "Bottom image banner",
+      "settings": {
+        "image": "shopify://shop_images/background_header.png",
+        "image_overlay_opacity": 0,
+        "image_height": "small",
+        "adapt_height_first_image": false,
+        "desktop_content_position": "middle-center",
+        "show_text_box": true,
+        "desktop_content_alignment": "center",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": true
+      }
+    }
+  },
+  "order": [
+    "rich_text_Ww8JDq",
+    "video",
+    "multicolumn_q4HCkt",
+    "image_banner_7nPCHU",
+    "multicolumn",
+    "rich_text",
+    "featured_collection",
+    "image_with_text_UYpzjD",
+    "rich_text_rQdek3",
+    "featured_product_BJL8qL",
+    "multicolumn_QUi3Dq",
+    "image_banner_EkqWgy",
+    "collapsible_content_A4XVUq",
+    "image_banner_gzHKhQ"
+  ]
+}

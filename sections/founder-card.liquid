@@ -1,0 +1,181 @@
+<section class="fcard" id="fcard-{{ section.id }}"
+  style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px; --pt-m: {{ section.settings.padding_top_mobile }}px; --pb-m: {{ section.settings.padding_bottom_mobile }}px;"
+  {{ section.shopify_attributes }}>
+  <div class="fcard__inner">
+    <div class="fcard__card{% if section.settings.image == blank %} fcard__card--no-image{% endif %}">
+
+      {%- if section.settings.image != blank -%}
+        <div class="fcard__media">
+          {{ section.settings.image | image_url: width: 1600 | image_tag: class: 'fcard__img', loading: 'lazy', widths: '400, 600, 800, 1000, 1400, 1600', sizes: '(min-width: 768px) 35vw, 80vw', alt: section.settings.image.alt | default: section.settings.name }}
+        </div>
+      {%- endif -%}
+
+      <div class="fcard__text">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="fcard__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="fcard__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.name != blank -%}
+          <p class="fcard__name">{{ section.settings.name | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.body != blank -%}
+          <p class="fcard__body">{{ section.settings.body | escape | newline_to_br }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a class="fcard__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.fcard {
+  width: 100%;
+  padding-block: var(--pt) var(--pb);
+  background: #F8F3EA;
+  font-family: "Sofia Sans", Arial, sans-serif;
+  box-sizing: border-box;
+}
+.fcard *, .fcard *::before, .fcard *::after { box-sizing: border-box; }
+
+.fcard .fcard__inner {
+  max-width: 2550px;
+  margin-inline: auto;
+  padding-inline: 3.6vw;
+}
+@media (min-width: 2550px) { .fcard .fcard__inner { padding-inline: 92px; } }
+
+/* Card: photo cell 43.5%, text cell the rest */
+.fcard .fcard__card {
+  display: grid;
+  grid-template-columns: 43.5% minmax(0, 1fr);
+  align-items: stretch;
+  border-radius: clamp(12px, 1.7vw, 43px);
+  background: #fff;
+  overflow: hidden;
+}
+.fcard .fcard__card--no-image { grid-template-columns: minmax(0, 1fr); }
+.fcard .fcard__card--no-image .fcard__text { padding: clamp(24px, 4vw, 100px); }
+
+/* Photo: bigger, flush at the bottom */
+.fcard .fcard__media {
+  min-width: 0;
+  align-self: end;
+  padding: 4% 10% 0 5.5%;
+}
+.fcard .fcard__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+.fcard .fcard__text {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(16px, 2vw, 50px) clamp(16px, 3.5vw, 90px) clamp(16px, 2vw, 50px) 0;
+}
+
+.fcard .fcard__eyebrow {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(10px, .88vw, 22.4px);
+  line-height: 1.3;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8a6b45;
+}
+
+/* Heading: 88px / 100px / -1.3px at 2550px */
+.fcard .fcard__heading {
+  margin: clamp(6px, 1.3vw, 33px) 0 0;
+  font-weight: 700;
+  font-size: clamp(24px, 3.45vw, 88px);
+  line-height: 1.136;
+  letter-spacing: -.015em;
+  text-transform: none;
+  color: #2f2a20;
+}
+.fcard .fcard__name {
+  margin: clamp(8px, 1vw, 25px) 0 0;
+  font-weight: 500;
+  font-size: clamp(14px, 1.47vw, 37.5px);
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #2f2a20;
+}
+
+/* Paragraph: 39px / 49px / 0 at 2550px */
+.fcard .fcard__body {
+  margin: clamp(10px, 1.4vw, 36px) 0 0;
+  max-width: 30em;
+  font-weight: 400;
+  font-size: clamp(13px, 1.53vw, 39px);
+  line-height: 1.256;
+  letter-spacing: 0;
+  color: #6a5d4c;
+  text-wrap: pretty;
+}
+.fcard .fcard__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(14px, 2.8vw, 71px);
+  min-width: clamp(120px, 13.7vw, 349px);
+  min-height: clamp(34px, 3.2vw, 81px);
+  padding: 0 clamp(14px, 1.2vw, 30px);
+  border-radius: clamp(4px, .5vw, 12px);
+  background: linear-gradient(90deg, #8B6B44 0%, #5E4528 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(12px, 1vw, 25px);
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: filter .2s ease, transform .2s ease;
+}
+.fcard .fcard__btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.fcard .fcard__btn:focus-visible { outline: 2px solid #5E4528; outline-offset: 3px; }
+
+/* Below 768px: text first, photo at the bottom of the card */
+@media (max-width: 767px) {
+  .fcard { padding-block: var(--pt-m) var(--pb-m); }
+  .fcard .fcard__inner { padding-inline: 16px; }
+  .fcard .fcard__card { grid-template-columns: minmax(0, 1fr); }
+  .fcard .fcard__text { order: 1; padding: 24px 20px 20px; }
+  .fcard .fcard__media { order: 2; width: min(75%, 340px); margin-inline: auto; padding: 0; }
+  .fcard .fcard__eyebrow { font-size: 12px; }
+  .fcard .fcard__heading { font-size: 34px; line-height: 1.15; }
+  .fcard .fcard__name { font-size: 18px; }
+  .fcard .fcard__body { font-size: 17px; line-height: 1.4; max-width: none; }
+  .fcard .fcard__btn { width: 100%; font-size: 15px; min-height: 48px; margin-top: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcard .fcard__btn { transition: none; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Founder card",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Portrait", "info": "A cutout (transparent PNG) works best. Upload 1400px wide or more." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The person behind the practice" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Meet Dr. Rewire." },
+    { "type": "text", "id": "name", "label": "Name", "default": "Dr. Alok Trivedi" },
+    { "type": "textarea", "id": "body", "label": "Text", "default": "Author, educator and founder of Dr. Rewire. His approach starts with understanding the patterns behind how you think, feel and make decisions.\n\nRewire Labs brings that personal approach into your everyday routine." },
+    { "type": "text", "id": "button_label", "label": "Button text", "default": "Discover his story" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Empty = the button is hidden" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 150, "step": 5, "unit": "px", "default": 15 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 150, "step": 5, "unit": "px", "default": 15 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 15 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 15 }
+  ],
+  "presets": [{ "name": "Founder card" }]
+}
+{% endschema %}
